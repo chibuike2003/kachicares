@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kachicare Solution Foundation | Empowering Lives</title>
+    <link rel="icon" href="logo.jpeg" type="image/jpeg">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        :root {
+            --primary-blue: #004aad;
+            --deep-blue: #002d6b;
+            --accent-gold: #ffc107;
+            --light-bg: #f4f7f6;
+            --success-green: #28a745;
+        }
+
+        body { font-family: 'Poppins', sans-serif; overflow-x: hidden; background-color: #fff; }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .loader-logo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            animation: rotateLogo 4s linear infinite;
+            margin-bottom: 25px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        @keyframes rotateLogo {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .welcome-text span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin: 0 6px;
+        }
+
+        .animate-word { animation: wordFadeIn 0.5s forwards; }
+        @keyframes wordFadeIn { to { opacity: 1; transform: translateY(0); } }
+
+        /* --- FLOATING SOCIAL SIDEBAR --- */
+        .social-sidebar {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .social-sidebar a {
+            width: 45px;
+            height: 45px;
+            background: var(--primary-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .social-sidebar a:hover {
+            background: var(--accent-gold);
+            transform: scale(1.1);
+        }
+
+        /* --- NAVIGATION & BUTTONS --- */
+        .navbar-brand img { height: 55px; border-radius: 8px; }
+        
+        .btn-donate-nav { 
+            background: var(--success-green); 
+            color: white;
+            border: none; 
+            padding: 10px 25px; 
+            border-radius: 50px; 
+            font-weight: 700;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+        .btn-donate-nav:hover { background: #218838; color: white; transform: scale(1.05); }
+
+        /* --- HERO --- */
+        .hero-section {
+            height: 90vh;
+            background: linear-gradient(rgba(0,45,107,0.75), rgba(0,45,107,0.75)), url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=1470') center/cover;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        /* --- VIDEO SECTION --- */
+        .video-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            background: #000;
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+        }
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- CARDS & FOOTER --- */
+        .impact-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.4s;
+            border-bottom: 5px solid transparent;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .impact-card:hover { transform: translateY(-10px); border-color: var(--accent-gold); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+
+        .donation-card {
+            border: 2px solid #eee;
+            border-radius: 15px;
+            padding: 20px;
+            transition: 0.3s;
+            cursor: pointer;
+            text-align: center;
+        }
+        .donation-card:hover { border-color: var(--primary-blue); background: #f0f7ff; }
+
+        .footer { background: #0a0a0a; color: #fff; padding: 80px 0 20px; }
+        .handle-badge { background: rgba(255,255,255,0.1); padding: 5px 15px; border-radius: 20px; border: 1px solid var(--accent-gold); display: inline-block; }
+        .email-link { color: var(--accent-gold); text-decoration: none; transition: 0.3s; }
+        .email-link:hover { color: #fff; }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <img src="logo.jpeg" alt="Logo" class="loader-logo">
+        <div class="welcome-text" id="welcomeText">
+            <span>Welcome</span> <span>to</span> <span>Kachi</span> <span>Care</span> <span>Solutions</span>
+        </div>
+    </div>
+
+    <div class="social-sidebar d-none d-md-flex">
+        <a href="https://www.facebook.com/profile.php?id=61578314662021" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://instagram.com/KachiCareSolutions" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="logo.jpeg" alt="Kachicares" class="me-2">
+                <span class="fw-bold text-primary">KACHICARES SOLUTION</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="#impact">Our Work</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <button class="btn btn-donate-nav" data-bs-toggle="modal" data-bs-target="#donationModal">
+                            <i class="fas fa-heart me-2"></i>Donate
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section" id="home">
+        <div class="container text-center" data-aos="zoom-in">
+            <h1 class="display-2 fw-bold mb-4">Empowering Lives,<br><span style="color: var(--accent-gold);">Change a Future.</span></h1>
+            <p class="lead mb-5 mx-auto" style="max-width: 700px;">Every contribution to Kachicares Solution Foundation directly funds education, healthcare, and empowerment for the less privileged in Nigeria.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <button class="btn btn-donate-nav btn-lg px-5 py-3" data-bs-toggle="modal" data-bs-target="#donationModal">Donate Now</button>
+                <a href="mailto:kachicaresolutions@gmail.com" class="btn btn-outline-light btn-lg rounded-5 px-4 d-none d-sm-inline-block">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="about">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&q=80&w=1470" class="img-fluid rounded-4 shadow-lg" alt="Founder">
+                        <div class="bg-primary text-white p-3 rounded-3 position-absolute bottom-0 end-0 m-3 shadow">
+                            <h5 class="mb-0">Amb. Dr. Ifeanyi Kachikwu</h5>
+                            <small>Chairman / Founder</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 ps-lg-5" data-aos="fade-left">
+                    <h6 class="text-primary fw-bold text-uppercase">The Foundation</h6>
+                    <h2 class="fw-bold mb-4 display-5">Sustainable Change</h2>
+                    <p class="text-muted mb-4">Backed by <strong>Kachicares Resources Limited</strong>, we provide scholarships, vocational training, and healthcare to those who need it most in Nigeria.</p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-3 shadow-sm border-start border-primary border-4"><i class="fas fa-heart text-danger me-2"></i> Empowerment</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-3 shadow-sm border-start border-primary border-4"><i class="fas fa-medkit text-info me-2"></i> Health Intervention</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-white">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-5" data-aos="fade-up">Our Impact in Motion</h2>
+                <div class="mx-auto mb-4" style="width: 80px; height: 4px; background: var(--accent-gold);"></div>
+                <p class="text-muted mx-auto" style="max-width: 600px;">Witness the real-world difference your support makes in the lives of our beneficiaries.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6" data-aos="fade-up">
+                    <div class="video-container">
+                        <video controls poster="logo.jpeg">
+                            <source src="video1.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <h5 class="mt-3 fw-bold text-center text-primary">Community Outreach Program</h5>
+                </div>
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="video-container">
+                        <video controls poster="logo.jpeg">
+                            <source src="video2.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <h5 class="mt-3 fw-bold text-center text-primary">Empowerment Initiative</h5>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light" id="impact">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-5" data-aos="fade-up">Our Focus Areas</h2>
+                <div class="mx-auto" style="width: 80px; height: 4px; background: var(--accent-gold);"></div>
+            </div>
+            <div class="swiper impactSwiper" data-aos="fade-up">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="impact-card">
+                            <i class="fas fa-graduation-cap fa-3x text-primary mb-3"></i>
+                            <h4>Education</h4>
+                            <p class="text-muted">Scholarships and materials for low-income students.</p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="impact-card">
+                            <i class="fas fa-briefcase fa-3x text-primary mb-3"></i>
+                            <h4>Skills Acquisition</h4>
+                            <p class="text-muted">Vocational training for women and youth entrepreneurship.</p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="impact-card">
+                            <i class="fas fa-clinic-medical fa-3x text-primary mb-3"></i>
+                            <h4>Healthcare</h4>
+                            <p class="text-muted">Medical outreaches for rural and underserved communities.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination mt-5"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="donationModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-primary text-white p-4">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-hand-holding-heart me-2"></i>Support Our Cause</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 p-md-5">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <div class="donation-card"><i class="fas fa-book-open fa-2x mb-2 text-primary"></i><h6>Education</h6></div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="donation-card"><i class="fas fa-stethoscope fa-2x mb-2 text-primary"></i><h6>Healthcare</h6></div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="donation-card"><i class="fas fa-tools fa-2x mb-2 text-primary"></i><h6>Empowerment</h6></div>
+                        </div>
+                    </div>
+                    <div class="bg-light p-4 rounded-3 border">
+                        <h6 class="fw-bold text-primary mb-3"><i class="fas fa-university me-2"></i>Bank Transfer Details</h6>
+                        <div class="d-flex justify-content-between mb-2"><span>Bank Name:</span><span class="fw-bold">United Bank for Africa (UBA)</span></div>
+                        <div class="d-flex justify-content-between mb-2"><span>Account Name:</span><span class="fw-bold">Kachicares Solution Foundation</span></div>
+                        <div class="d-flex justify-content-between mb-2"><span>Account Number:</span><span class="fw-bold">1026601438</span></div>
+                        <hr>
+                        <p class="small text-center text-muted mb-0">Confirm transfer to: <strong>kachicaresolutions@gmail.com</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <img src="logo.jpeg" alt="Logo" class="rounded-3 mb-3" height="70">
+            <h4 class="fw-bold">Kachicares Solution Foundation</h4>
+            <div class="my-4">
+                <a href="https://www.facebook.com/profile.php?id=61578314662021" target="_blank" class="text-white mx-2 fs-4"><i class="fab fa-facebook"></i></a>
+                <a href="https://instagram.com/KachiCareSolutions" target="_blank" class="text-white mx-2 fs-4"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>Inquiries: <a href="mailto:kachicaresolutions@gmail.com" class="email-link fw-bold">kachicaresolutions@gmail.com</a></p>
+            <div class="handle-badge mt-2">@KachiCareSolutions</div>
+            <p class="mt-4 small opacity-50">&copy; 2026 Kachicares Solution Foundation. Powered by Kachicares Resources Ltd.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        window.addEventListener('load', () => {
+            const words = document.querySelectorAll('.welcome-text span');
+            words.forEach((word, index) => { setTimeout(() => { word.classList.add('animate-word'); }, index * 400); });
+            setTimeout(() => {
+                const preloader = document.getElementById('preloader');
+                preloader.style.opacity = '0';
+                setTimeout(() => { preloader.style.display = 'none'; }, 1000);
+            }, 5000);
+        });
+        new Swiper(".impactSwiper", {
+            slidesPerView: 1, spaceBetween: 30, pagination: { el: ".swiper-pagination", clickable: true },
+            breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } },
+            autoplay: { delay: 4000 }
+        });
+    </script>
+</body>
+</html>
